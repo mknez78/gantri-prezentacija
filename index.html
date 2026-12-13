@@ -52,11 +52,21 @@
   @media (max-width: 768px){
     #topbar{padding:8px 10px;}
     #title{font-size:14px;} #title small{font-size:9px;}
-    #panel{top:auto; left:8px; right:8px; bottom:118px; width:auto; max-width:none;
-      max-height:36vh; padding:12px 14px;}
+    #panel{top:auto; left:8px; right:8px; bottom:96px; width:auto; max-width:none;
+      max-height:34vh; padding:10px 12px;}
     #panel.mobile-hidden{display:none !important;}
     #panel h4{margin-bottom:4px;}
-    #zpanel{left:8px; right:8px; bottom:52px; min-width:0; padding:10px 14px;}
+    /* klizaci: minimalistичke tanke trake pri dnu */
+    #zpanel{left:8px; right:8px; bottom:8px; min-width:0; padding:6px 10px; border-radius:10px;}
+    #zpanel label{display:none;}
+    #zpanel .zrow{gap:6px; padding:2px 0;}
+    #zpanel input[type=range]{height:4px;}
+    #zpanel .zrow::before{font-size:10px; font-weight:600; color:var(--ink2); width:12px;}
+    #zrowX::before{content:"X";}
+    #zrowY::before{content:"Y";}
+    #zrowZ::before{content:"Z";}
+    #zval{font-size:10px; min-width:44px;}
+    #zpanel .btns{display:none;}
     #hint{display:none;}
   }
 </style>
@@ -83,17 +93,17 @@
 
 <div id="zpanel" class="ui">
   <label>Group-Greda gantri &mdash; kretanje po X osi (&plusmn;500 mm)</label>
-  <div class="zrow">
+  <div class="zrow" id="zrowX">
     <input type="range" id="gSlider" min="-500" max="500" step="1" value="0">
     <div id="gval">0 mm</div>
   </div>
   <label style="margin-top:10px;">Group-Y &mdash; kretanje po Y osi (&plusmn;300 mm)</label>
-  <div class="zrow">
+  <div class="zrow" id="zrowY">
     <input type="range" id="ySlider" min="-300" max="300" step="1" value="0">
     <div id="yval">0 mm</div>
   </div>
   <label style="margin-top:10px;">Group-Z-osa &mdash; kretanje po Z osi (&plusmn;200 mm)</label>
-  <div class="zrow">
+  <div class="zrow" id="zrowZ">
     <input type="range" id="zSlider" min="-200" max="200" step="1" value="0">
     <div id="zval">0 mm</div>
   </div>
